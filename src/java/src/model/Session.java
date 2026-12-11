@@ -2,14 +2,14 @@ package model;
 
 // класс сеанса
 public class Session {
-    private final String sessionId;
-    private final String bookingId;
-    private final String instructorId;
+    private final int sessionId;
+    private final int bookingId;
+    private final int instructorId;
     private final String actualStart;
     private String actualEnd;
     private String status;
 
-    public Session(String sessionId, String bookingId, String instructorId,
+    public Session(int sessionId, int bookingId, int instructorId,
                    String actualStart, String actualEnd, String status) {
         this.sessionId = sessionId;
         this.bookingId = bookingId;
@@ -19,7 +19,7 @@ public class Session {
         this.status = status;
     }
 
-    public Session(String sessionId, String bookingId, String instructorId,
+    public Session(int sessionId, int bookingId, int instructorId,
                    String actualStart) {
         this.sessionId = sessionId;
         this.bookingId = bookingId;
@@ -27,15 +27,15 @@ public class Session {
         this.actualStart = actualStart;
     }
 
-    public String getSessionId() {
+    public int getSessionId() {
         return sessionId;
     }
 
-    public String getBookingId() {
+    public int getBookingId() {
         return bookingId;
     }
 
-    public String getInstructorId() {
+    public int getInstructorId() {
         return instructorId;
     }
 

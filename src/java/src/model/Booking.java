@@ -4,15 +4,15 @@ package model;
 public class Booking {
     public enum Status {ACTIVE, CLOSED, CANCELLED}
 
-    private final String bookingId;
-    private final String clientId;
-    private final String slotId;
-    private final String scenarioId;
+    private final int bookingId;
+    private final int clientId;
+    private final int slotId;
+    private final int scenarioId;
     private final int participantsCount;
     private Status status;
 
-    public Booking(String bookingId, String clientId, String slotId,
-                   String scenarioId, int participantsCount) {
+    public Booking(int bookingId, int clientId, int slotId,
+                   int scenarioId, int participantsCount) {
         this.bookingId = bookingId;
         this.clientId = clientId;
         this.slotId = slotId;
@@ -21,19 +21,19 @@ public class Booking {
         this.status = Status.ACTIVE;
     }
 
-    public String getBookingId() {
+    public int getBookingId() {
         return bookingId;
     }
 
-    public String getClientId() {
+    public int getClientId() {
         return clientId;
     }
 
-    public String getSlotId() {
+    public int getSlotId() {
         return slotId;
     }
 
-    public String getScenarioId() {
+    public int getScenarioId() {
         return scenarioId;
     }
 

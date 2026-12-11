@@ -4,17 +4,17 @@ package model;
 public class Equipment implements StatusAware {
     public enum State { WORKING, MAINTENANCE, BROKEN }
 
-    private final String equipmentId;
+    private final int equipmentId;
     private final String serialNumber;
     private State state;
 
-    public Equipment(String equipmentId, String serialNumber, State state) {
+    public Equipment(int equipmentId, String serialNumber, State state) {
         this.equipmentId = equipmentId;
         this.serialNumber = serialNumber;
         this.state = state;
     }
 
-    public String getEquipmentId() { return equipmentId; }
+    public int getEquipmentId() { return equipmentId; }
     public String getSerialNumber() { return serialNumber; }
     public State getState() { return state; }
     public void setState(State state) { this.state = state; }

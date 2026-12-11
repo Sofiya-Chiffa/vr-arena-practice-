@@ -7,25 +7,28 @@ import java.util.List;
 public final class Validator {
     private Validator() {}
 
-    public static String validateRequest(String scenarioId, String slotId,
+    public static String validateRequest(int scenarioId, int slotId,
                                          int participants, String phone,
                                          List<Scenario> scenarios,
                                          List<Slot> slots,
                                          List<Booking> bookings) {
-        if (scenarioId == null || scenarioId.isBlank())
+        if (scenarioId == 0) {
             return "Ошибка: пустое поле 'scenario_id'";
-        if (slotId == null || slotId.isBlank())
+        }
+        if (slotId == 0) {
             return "Ошибка: пустое поле 'slot_id'";
-        if (phone == null || phone.isBlank())
+        }
+        if (phone == null || phone.isBlank()) {
             return "Ошибка: пустое поле 'phone'";
+        }
 
         Scenario scenario = scenarios.stream()
-                .filter(s -> s.getScenarioId().equals(scenarioId))
+                .filter(s -> (s.getScenarioId() == (scenarioId)))
                 .findFirst().orElse(null);
         if (scenario == null) return "Ошибка: сценарий " + scenarioId + " не найден";
 
         Slot targetSlot = slots.stream()
-                .filter(s -> s.getSlotId().equals(slotId))
+                .filter(s -> (s.getSlotId() == (slotId)))
                 .findFirst().orElse(null);
         if (targetSlot == null) return "Ошибка: слот " + slotId + " не найден";
         if (!targetSlot.isAvailable()) return "Ошибка: слот " + slotId + " уже занят";
@@ -34,10 +37,10 @@ public final class Validator {
             if (!slot.getDate().equals(targetSlot.getDate())) continue;
             if (slot.isAvailable()) continue;
             for (Booking booking : bookings) {
-                if (!slot.getSlotId().equals(booking.getSlotId())) continue;
+                if (!(slot.getSlotId() == (booking.getSlotId()))) continue;
                 if (!booking.isActive()) continue;
                 Scenario bookingScenario = scenarios.stream()
-                        .filter(s -> s.getScenarioId().equals(booking.getScenarioId()))
+                        .filter(s -> (s.getScenarioId() == (booking.getScenarioId())))
                         .findFirst().orElse(null);
                 if (bookingScenario == null) continue;
                 if (targetSlot.overlapsWith(slot, scenario, bookingScenario)) {

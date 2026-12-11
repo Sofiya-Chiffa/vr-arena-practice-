@@ -7,7 +7,7 @@ public class Employee extends Person {
     private final Role position;
     private final float salary;
 
-    public Employee(String employeeId, String lastName, String firstName, String middleName,
+    public Employee(int employeeId, String lastName, String firstName, String middleName,
                     String phone, String email, Role position, float salary) {
         super(employeeId, lastName, firstName, middleName, phone, email);
         this.position = position;

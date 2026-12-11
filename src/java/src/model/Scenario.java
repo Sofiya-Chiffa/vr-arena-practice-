@@ -2,19 +2,19 @@ package model;
 
 // класс сценария
 public class Scenario {
-    private final String scenarioId;
+    private final int scenarioId;
     private final String title;
     private final int durationMin;
     private final int maxParticipants;
 
-    public Scenario(String scenarioId, String title, int durationMin, int maxParticipants) {
+    public Scenario(int scenarioId, String title, int durationMin, int maxParticipants) {
         this.scenarioId = scenarioId;
         this.title = title;
         this.durationMin = durationMin;
         this.maxParticipants = maxParticipants;
     }
 
-    public String getScenarioId() {
+    public int getScenarioId() {
         return scenarioId;
     }
 
