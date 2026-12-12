@@ -38,7 +38,7 @@ public class ConsoleApp {
         try {
             switch (cmd) {
                 case "slots" -> cmdSlots(args.length > 1 ? args[1] : LocalDateTime.now().toLocalDate().toString());
-                case "check" -> cmdCheck();
+                case "check" -> cmdCheck(args);
                 case "book" -> cmdBook(args);
                 case "close" -> cmdClose(args);
                 default -> System.out.println("Неизвестная команда: " + cmd);
@@ -63,18 +63,20 @@ public class ConsoleApp {
     }
 
     // валидация заявки
-    private void cmdCheck() throws SQLException {
-        List<Scenario> scenarios;
-        List<Slot> slots;
-        List<Booking> bookings;
-        scenarios = db.loadScenarios();
-        slots = db.loadSlots();
-        bookings = db.loadBookings();
+    private void cmdCheck(String[] args) throws SQLException {
+        int scenarioId   = args.length > 1 ? Integer.parseInt(args[1]) : 1;
+        int slotId       = args.length > 2 ? Integer.parseInt(args[2]) : 3;
+        int participants = args.length > 3 ? Integer.parseInt(args[3]) : 4;
+        String phone     = args.length > 4 ? args[4] : "+7 999 123-45-67";
+        List<Scenario> scenarios = db.loadScenarios();
+        List<Slot> slots = db.loadSlots();
+        List<Booking> bookings = db.loadBookings();
         String msg = Validator.validateRequest(
-                1, 3, 4, "+7 999 123-45-67",
+                scenarioId, slotId, participants, phone,
                 scenarios, slots, bookings);
         System.out.println(msg);
     }
+
 
     // бронирование
     private void cmdBook(String[] args) throws SQLException {
