@@ -14,18 +14,6 @@ import java.util.List;
 // поиск свободных слотов на дату
 public class SlotService {
 
-//    public List<Slot> findFreeSlots(List<Slot> slots, String targetDate, LocalDateTime now) {
-//        List<Slot> result = new ArrayList<>();
-//        for (Slot slot : slots) {
-//            if (!slot.getDate().equals(targetDate)) continue;
-//            if (!slot.isAvailable()) continue;
-//            if (!slot.startDateTime().isAfter(now)) continue;
-//            result.add(slot);
-//        }
-//        result.sort(Comparator.comparing(Slot::getTimeStart));
-//        return result;
-//    }
-
     public List<Slot> findFreeSlots(String date) throws SQLException {
         String sql = "SELECT slot_id, slot_date, to_char(time_start, 'HH24:MI') AS time_start, status "
                 + "FROM slot "

@@ -13,7 +13,8 @@ INSERT INTO employee (last_name, first_name, middle_name, phone, email, position
 INSERT INTO scenario (title, duration_min, max_participants) VALUES
     ('Космический рейс', 30, 6),
     ('Пиратский остров', 45, 4),
-    ('Зомби-арена',      20, 8);
+    ('Зомби-арена',      20, 8),
+    ('test',            120, 6);
 
 
 INSERT INTO equipment (serial_number, type, state) VALUES
