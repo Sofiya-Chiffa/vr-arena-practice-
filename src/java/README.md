@@ -4,10 +4,6 @@
 поиск свободных слотов, проверку заявки, бронирование и закрытие брони с
 фиксацией проведённого сеанса.
 
-Реализация — объектно-ориентированная, на Java. Предметная область смоделирована
-классами-сущностями в пакете `model`, операции над ними — сервисами в пакете
-`util`, а доступ к PostgreSQL инкапсулирован в `DatabaseStorage` и `DBConnection`.
-Программа работает **только с базой данных**.
 
 ## Требования
 
@@ -60,15 +56,7 @@ psql -U postgres -c "CREATE DATABASE vr_arena;"
 
 ## 4. Загрузить схему и демонстрационные данные
 
-> **Важно: кодировка.** Файлы `schema.sql` и `seed.sql` сохранены в UTF-8.
-> На Windows `psql` по умолчанию использует кодировку WIN1251, и при загрузке
-> кириллицы возникнет ошибка
-> `для символа с последовательностью байт 0x98 из кодировки "WIN1251" нет эквивалента в "UTF8"`,
-> а следом — каскад `значение NULL в столбце "client_id" ... NOT NULL`
-> (таблица `client` не загрузится, и подзапросы в `booking` вернут NULL).
->
-> Поэтому **перед загрузкой** задайте переменную `PGCLIENTENCODING` в том же
-> окне PowerShell:
+**Важно**: для избежания ошибок кодировки выполните следующую команду:
 
 ```powershell
 $env:PGCLIENTENCODING="UTF8"
@@ -76,7 +64,6 @@ $env:PGCLIENTENCODING="UTF8"
 
 Затем перейдите в папку `db` и загрузите скрипты:
 ```powershell
-cd C:\Users\Sofiya\PycharmProjects\vr-arena-practice\db
 psql -U postgres -d vr_arena -f schema.sql
 psql -U postgres -d vr_arena -f seed.sql
 ```
@@ -115,24 +102,11 @@ set DB_URL=jdbc:postgresql://localhost:5432/vr_arena
 set DB_USER=postgres
 set DB_PASSWORD=ваш_пароль
 ```
-Переменные действуют только в текущем окне терминала. Чтобы задать их
-постоянно (PowerShell, один раз):
-```powershell
-[Environment]::SetEnvironmentVariable("DB_URL","jdbc:postgresql://localhost:5432/vr_arena","User")
-[Environment]::SetEnvironmentVariable("DB_USER","postgres","User")
-[Environment]::SetEnvironmentVariable("DB_PASSWORD","ваш_пароль","User")
-[Environment]::SetEnvironmentVariable("PGCLIENTENCODING","UTF8","User")
-```
-и перезапустите PowerShell.
+Переменные действуют только в текущем окне терминала.
 
 # Компиляция
 
-Откройте терминал в папке `src\java` (где лежит `ConsoleApp.java`):
-```powershell
-cd C:\Users\Sofiya\PycharmProjects\vr-arena-practice\src\java
-```
-
-Компилируйте один раз и после каждого изменения `.java`-файлов:
+Откройте терминал в папке `src\java` (где лежит `ConsoleApp.java`). Компилируйте один раз и после каждого изменения `.java`-файлов:
 
 **PowerShell:**
 ```powershell
